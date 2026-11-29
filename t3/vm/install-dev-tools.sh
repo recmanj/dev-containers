@@ -43,7 +43,7 @@ uv tool install --upgrade pre-commit
 # mise's Node, so it survives a Node upgrade. --ignore-scripts matches the
 # official installer. Credentials and settings stay in ~/.pi/agent.
 # renovate: datasource=npm depName=@earendil-works/pi-coding-agent
-pi_version=1.6.0
+pi_version=1.6.1
 npm install --global --prefix "$HOME/.local" --ignore-scripts "@earendil-works/pi-coding-agent@$pi_version"
 
 # Permission rules for Pi, which otherwise asks about every tool call in T3 or
