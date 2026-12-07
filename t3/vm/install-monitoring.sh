@@ -7,8 +7,9 @@ if [ "$(id -u)" -eq 0 ]; then
     echo 'Run as the development user, without sudo.' >&2
     exit 1
 fi
-if ! systemd-detect-virt --vm --quiet; then
-    echo 'Run this inside the T3 VM, not on the host.' >&2
+# /etc/t3-host marks a bare-metal machine set up as a T3 host.
+if ! systemd-detect-virt --vm --quiet && [ ! -e /etc/t3-host ]; then
+    echo 'Run this inside the T3 VM or on a T3 host, not on your workstation.' >&2
     exit 1
 fi
 
