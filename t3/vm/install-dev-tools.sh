@@ -6,8 +6,9 @@ if [ "$(id -u)" -eq 0 ]; then
     echo 'Run as the development user, without sudo.' >&2
     exit 1
 fi
-if ! systemd-detect-virt --vm --quiet; then
-    echo 'Run this inside the T3 VM, not on the host.' >&2
+# /etc/t3-host marks a bare-metal machine set up as a T3 host.
+if ! systemd-detect-virt --vm --quiet && [ ! -e /etc/t3-host ]; then
+    echo 'Run this inside the T3 VM or on a T3 host, not on your workstation.' >&2
     exit 1
 fi
 script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
@@ -30,7 +31,7 @@ mise use --global node@24
 # signatures. These tools need no cloud credentials: they render, lint and
 # validate, and kind runs local clusters on the VM's Docker.
 mkdir -p "$HOME/.config/mise/conf.d"
-cp "$script_dir/mise.toml" "$HOME/.config/mise/conf.d/t3-vm.toml"
+install -m 0644 "$script_dir/mise.toml" "$HOME/.config/mise/conf.d/t3-vm.toml"
 mise install
 mise reshim
 
@@ -63,11 +64,14 @@ for profile in "$HOME/.profile" "$HOME/.bashrc"; do
         printf '\n%s\n' "$path_line" >> "$profile"
     fi
 done
-mkdir -p "$HOME/.config/systemd/user/t3.service.d"
-cat > "$HOME/.config/systemd/user/t3.service.d/dev-tools.conf" <<'EOF'
+# NixOS sets PATH in its own unit, and this one would hide its system tools.
+if [ ! -e /etc/NIXOS ]; then
+    mkdir -p "$HOME/.config/systemd/user/t3.service.d"
+    cat > "$HOME/.config/systemd/user/t3.service.d/dev-tools.conf" <<'EOF'
 [Service]
 Environment=PATH=%h/.local/bin:%h/.local/share/mise/shims:/usr/local/bin:/usr/bin:/bin
 EOF
+fi
 
 bash "$script_dir/install-monitoring.sh"
 
@@ -76,8 +80,8 @@ mise --version
 node --version
 npm --version
 mise ls --global --current
-ansible --version | sed -n 1p
-ansible-lint --version | sed -n 1p
+ansible --version 2>&1 | sed -n 1p
+ansible-lint --version 2>&1 | sed -n 1p
 pre-commit --version
 pi --version
 echo 'Tools installed. Reconnect SSH; reload and restart t3.service when ready.'
