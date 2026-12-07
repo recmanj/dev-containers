@@ -19,9 +19,15 @@ ln -sfn "$HOME/.local/share/t3/t3" "$HOME/.local/bin/t3"
 curl --retry 5 --retry-delay 2 -fsSL https://claude.ai/install.sh -o "$download_dir/claude-install.sh"
 bash "$download_dir/claude-install.sh" "$claude_version"
 npm install --global --prefix "$HOME/.local" "@openai/codex@$codex_version"
+# Google's installer can't pin a version, and agy updates itself, so install it once.
+if [ ! -x "$HOME/.local/bin/agy" ]; then
+    curl --retry 5 --retry-delay 2 -fsSL https://antigravity.google/cli/install.sh -o "$download_dir/agy-install.sh"
+    bash "$download_dir/agy-install.sh"
+fi
 
 t3 --version
 claude --version
 codex --version
+agy --version
 
 bash "$(dirname -- "${BASH_SOURCE[0]}")/install-dev-tools.sh"

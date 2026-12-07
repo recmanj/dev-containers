@@ -1,6 +1,6 @@
 # T3 VM
 
-Debian 13 on KVM: native T3, Claude Code, Codex, Docker and Compose.
+Debian 13 on KVM: native T3, Claude Code, Codex, Antigravity CLI, Docker and Compose.
 Defaults: 24 GiB RAM, 8 CPUs, 120 GiB sparse disk. Only selected directories
 are shared; agents can modify those files and control the VM.
 
@@ -82,6 +82,8 @@ systemctl --user status t3
 
 First boot downloads the tools. Errors: `/var/log/cloud-init-output.log`.
 Authenticate Claude/Codex in the VM; host credentials aren't copied.
+For Antigravity, run `agy` once in the VM and sign in, then enable it in
+T3's provider settings. T3 uses `~/.local/bin/agy`, so skip its own download.
 
 Prefer the app's SSH connection to `rjak@192.168.122.50` using your VM key.
 For browser access, pair with `http://192.168.122.50:3773` (or your `--ip`);
