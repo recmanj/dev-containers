@@ -38,7 +38,7 @@ ARG TARGETARCH
 
 # Install GitHub CLI
 # renovate: datasource=github-releases depName=cli/cli
-ARG GH_VERSION=2.106.0
+ARG GH_VERSION=2.106.1
 RUN curl -fsSL "https://github.com/cli/cli/releases/download/v${GH_VERSION}/gh_${GH_VERSION}_linux_${TARGETARCH}.tar.gz" \
     | tar -C /usr/local -xz --strip-components=1 --wildcards '*/bin/*' '*/share/*'
 
@@ -58,7 +58,7 @@ RUN curl -fsSL "https://github.com/kubernetes-sigs/kustomize/releases/download/k
 
 # Install pixi
 # renovate: datasource=github-releases depName=prefix-dev/pixi
-ARG PIXI_VERSION=0.85.0
+ARG PIXI_VERSION=0.86.0
 RUN case "${TARGETARCH}" in \
         amd64) PIXI_ARCH=x86_64 ;; \
         arm64) PIXI_ARCH=aarch64 ;; \
