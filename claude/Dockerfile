@@ -6,13 +6,13 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 ARG USER=dev
 
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
-ARG CLAUDE_CODE_VERSION=2.1.346
+ARG CLAUDE_CODE_VERSION=2.1.348
 RUN curl -fsSL https://claude.ai/install.sh | bash -s -- "${CLAUDE_CODE_VERSION}" \
     && claude --version
 
 # Codex is included for t3, which runs both agents from this image.
 # renovate: datasource=npm depName=@openai/codex
-ARG CODEX_CLI_VERSION=0.177.4
+ARG CODEX_CLI_VERSION=0.178.0
 
 USER root
 RUN apt-get update \
